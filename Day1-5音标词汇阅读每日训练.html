@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 1–5 音标、词汇与阅读每日训练</title>
+<style>
+:root{--navy:#192d4b;--blue:#355f95;--gold:#e9bd68;--bg:#f3f6fa;--ink:#273449;--muted:#68778d;--line:#dce4ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#172b49,#365f91);color:#fff;padding:30px 18px}.hero,.wrap{max-width:1000px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;color:#f2d18f}.hero h1{font-size:clamp(25px,4vw,36px);margin:6px 0}.hero p{margin:4px 0;color:#e2eaf4}
+.wrap{padding:18px 15px 55px}.daynav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 18px}
+.daynav button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:12px 5px;border-radius:12px;cursor:pointer;font-weight:bold}
+.daynav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.daynav small{display:block;font-size:11px;font-weight:normal;opacity:.8}
+.day{display:none}.day.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #203c5c08}
+h2{color:var(--navy);font-size:22px;margin:0 0 5px}h3{color:var(--blue);font-size:17px;margin:18px 0 8px}.muted{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.goal{background:#f6f8fb;border-left:4px solid var(--gold);padding:10px 13px;border-radius:7px;font-size:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.sound{border:1px solid var(--line);border-radius:9px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sound b{font: bold 20px "Times New Roman",serif;color:var(--navy)}.sound small{display:block;color:var(--muted);font-size:12px}
+.play{border:0;background:#eaf0f8;color:#315987;border-radius:7px;padding:7px 9px;cursor:pointer;white-space:nowrap;font-size:12px}
+.q{border-top:1px solid var(--line);padding:13px 0}.q:first-child{border-top:0}.q p{margin:0 0 8px;font-weight:600}
+.option{display:block;border:1px solid #e5eaf1;border-radius:8px;padding:7px 10px;margin:6px 0;cursor:pointer;font-weight:normal}.option:hover{background:#f7f9fc}
+input[type=radio]{accent-color:var(--blue);margin-right:8px}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #ccd6e3;border-radius:8px;font:inherit}textarea{min-height:78px;resize:vertical}
+.article{background:#fafbfd;border:1px solid var(--line);border-radius:11px;padding:15px;line-height:1.85;margin:12px 0}.article h3{margin:0 0 8px}.article p{margin:8px 0}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}.word{border:1px solid var(--line);border-radius:9px;padding:10px}.word b{color:var(--navy)}.word small{display:block;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{background:var(--navy);color:white;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}.btn.light{background:#edf1f6;color:var(--navy)}
+.status{font-size:13px;color:#327b68;min-height:22px;margin-top:8px}
+.progress{height:6px;background:#e8edf4;border-radius:9px;overflow:hidden;margin:10px 0 16px}.progress span{display:block;height:100%;background:var(--gold);width:20%}
+footer{text-align:center;color:#8793a4;font-size:12px;padding:20px}
+@media(max-width:560px){.daynav{gap:5px}.daynav button{font-size:13px;padding:9px 2px}.daynav small{font-size:9px}.card{padding:15px}}
+</style></head>
+<body>
+<header><div class="hero"><div class="eyebrow">5-DAY ENGLISH PRACTICE PLAN</div>
+<h1>音标、词汇与阅读 · Day 1–5</h1>
+<p>每天完成当天任务即可。先听、跟读，再做题，最后用英语表达。</p></div></header>
+<div class="wrap">
+<div class="daynav">
+<button class="active" onclick="showDay(1,this)">DAY 1<small>基础辅音</small></button>
+<button onclick="showDay(2,this)">DAY 2<small>辅音进阶</small></button>
+<button onclick="showDay(3,this)">DAY 3<small>元音与双元音</small></button>
+<button onclick="showDay(4,this)">DAY 4<small>词汇与阅读</small></button>
+<button onclick="showDay(5,this)">DAY 5<small>综合巩固</small></button>
+</div>
+<div class="progress"><span id="progressbar"></span></div>
+
+<section class="day active" id="day1">
+<div class="card"><h2>Day 1 · 基础辅音</h2><p class="muted">学习目标：熟悉 /p/、/b/、/t/、/d/、/k/、/ɡ/、/tʃ/、/dʒ/，能够听辨并读出例词。</p>
+<div class="goal">建议用时：20–25 分钟。每个例词至少听两遍，跟读三遍。</div>
+<h3>任务 1：听音标与例词</h3><div class="grid" id="d1sounds"></div>
+<h3>任务 2：听音选择</h3><div id="d1quiz"></div>
+<h3>任务 3：辨认音标</h3><div id="d1ipa"></div>
+<div class="actions"><button class="btn" onclick="markDone(1)">完成 Day 1</button><button class="btn light" onclick="resetDay(1)">清空本日答案</button></div><div class="status" id="status1"></div>
+</div></section>
+
+<section class="day" id="day2">
+<div class="card"><h2>Day 2 · 辅音进阶</h2><p class="muted">学习目标：掌握摩擦音、鼻音及其他辅音，注意 /θ/ 与 /ð/、/ʃ/ 与 /ʒ/ 的区别。</p>
+<div class="goal">建议用时：25 分钟。/θ/ 和 /ð/ 发音时，舌尖轻触上下齿之间；/ŋ/ 常出现在 sing 这样的词尾。</div>
+<h3>任务 1：听音标与例词</h3><div class="grid" id="d2sounds"></div>
+<h3>任务 2：听音选择</h3><div id="d2quiz"></div>
+<h3>任务 3：辨认音标</h3><div id="d2ipa"></div>
+<div class="actions"><button class="btn" onclick="markDone(2)">完成 Day 2</button><button class="btn light" onclick="resetDay(2)">清空本日答案</button></div><div class="status" id="status2"></div>
+</div></section>
+
+<section class="day" id="day3">
+<div class="card"><h2>Day 3 · 元音与双元音</h2><p class="muted">学习目标：听辨常见元音和双元音，特别注意长短元音及相近音的区别。</p>
+<div class="goal">建议用时：30 分钟。注意 /iː/ 与 /ɪ/、/uː/ 与 /ʊ/、/e/ 与 /æ/ 的区别。</div>
+<h3>任务 1：听音标与例词</h3><div class="grid" id="d3sounds"></div>
+<h3>任务 2：听音选择</h3><div id="d3quiz"></div>
+<h3>任务 3：辨认音标</h3><div id="d3ipa"></div>
+<div class="actions"><button class="btn" onclick="markDone(3)">完成 Day 3</button><button class="btn light" onclick="resetDay(3)">清空本日答案</button></div><div class="status" id="status3"></div>
+</div></section>
+
+<section class="day" id="day4">
+<div class="card"><h2>Day 4 · 重点词汇与阅读一</h2><p class="muted">学习目标：掌握本单元常用短语，并从文章中提取时间、地点和活动信息。</p>
+<div class="goal">建议用时：30–35 分钟。先朗读词汇，再阅读文章，最后独立完成题目。</div>
+<h3>任务 1：复习重点词汇</h3><div class="vocab">
+<div class="word"><b>junior high school</b><small>初级中学</small></div><div class="word"><b>daily life</b><small>日常生活</small></div>
+<div class="word"><b>take part in</b><small>参加</small></div><div class="word"><b>look forward to</b><small>期待；盼望</small></div>
+<div class="word"><b>on foot</b><small>步行</small></div><div class="word"><b>full of energy</b><small>充满活力</small></div>
+<div class="word"><b>get ... ready for</b><small>为……做好准备</small></div>
+</div>
+<h3>任务 2：词汇练习</h3>
+<div class="q"><p>1. I started ______ ______ school this September.</p><input type="text" placeholder="填写两个单词"></div>
+<div class="q"><p>2. I ______ ______ ______ the school sports day.（期待）</p><input type="text" placeholder="填写短语"></div>
+<div class="q"><p>3. She walks to school every day. She goes to school ______ ______.</p><input type="text" placeholder="填写短语"></div>
+<div class="q"><p>4. A healthy breakfast makes me feel ______ ______ energy.</p><input type="text" placeholder="填写短语"></div>
+<div class="q"><p>5. Many students ______ ______ ______ after-school activities.</p><input type="text" placeholder="填写短语"></div>
+<h3>任务 3：阅读文章 My School Day</h3>
+<div class="article"><h3>My School Day</h3>
+<p>My name is Li Hua. I started junior high school this September. I have a lot to say about my time there!</p>
+<p>Classes start at 8:00 a.m. I have seven classes each day, four in the morning and three in the afternoon. Geography is a new subject in junior high. The teacher sometimes teaches us by playing games. It’s a great way to learn.</p>
+<p>Morning break starts at 9:40 a.m., and I run to the sports ground. I often do some morning exercise or play a ball game with my friends. The break ends at 10:10 a.m. How short it is!</p>
+<p>We have a lunch break from 12:00 p.m. to 2:00 p.m. We go to the canteen for lunch. There are different foods I can choose from. I really enjoy eating there! After that, I usually go to the book corner in the classroom. I can always find something interesting to read.</p>
+<p>Classes end at 4:25 p.m., and many students take part in after-school activities. I go to the Ping-pong Club with my friend Chen Ming. We plan to take part in the school ping-pong game next month. We look forward to it and will practise very hard.</p>
+<p>It’s exciting to be a junior high student. I have a good time at school, and I enjoy every minute of it.</p></div>
+<h3>任务 4：阅读理解</h3>
+<div class="q"><p>6. When do classes start?</p><label class="option"><input type="radio" name="d4q6">7:40 a.m.</label><label class="option"><input type="radio" name="d4q6">8:00 a.m.</label><label class="option"><input type="radio" name="d4q6">9:40 a.m.</label></div>
+<div class="q"><p>7. How many classes does Li Hua have each day?</p><label class="option"><input type="radio" name="d4q7">Five.</label><label class="option"><input type="radio" name="d4q7">Six.</label><label class="option"><input type="radio" name="d4q7">Seven.</label></div>
+<div class="q"><p>8. What does Li Hua do during the morning break?</p><label class="option"><input type="radio" name="d4q8">He reads in the book corner.</label><label class="option"><input type="radio" name="d4q8">He exercises or plays a ball game.</label><label class="option"><input type="radio" name="d4q8">He has lunch.</label></div>
+<div class="q"><p>9. Where does Li Hua go after lunch?</p><input type="text" placeholder="Answer in English."></div>
+<div class="q"><p>10. Find four time expressions in the passage.</p><textarea placeholder="Write at least four time expressions."></textarea></div>
+<div class="actions"><button class="btn" onclick="markDone(4)">完成 Day 4</button><button class="btn light" onclick="resetDay(4)">清空本日答案</button></div><div class="status" id="status4"></div>
+</div></section>
+
+<section class="day" id="day5">
+<div class="card"><h2>Day 5 · 综合巩固与写作</h2><p class="muted">学习目标：复习本单元核心短语，读懂邮件结构，并独立写一封介绍日常生活的邮件。</p>
+<div class="goal">建议用时：35–40 分钟。完成后检查时态、时间表达、短语搭配和邮件格式。</div>
+<h3>任务 1：重点短语复习</h3><div class="vocab">
+<div class="word"><b>do the dishes</b><small>洗碗</small></div><div class="word"><b>go to bed</b><small>去睡觉</small></div>
+<div class="word"><b>get up</b><small>起床</small></div><div class="word"><b>put on</b><small>举办；上演</small></div>
+<div class="word"><b>clean up</b><small>打扫干净</small></div><div class="word"><b>pick up</b><small>捡起；拿起</small></div>
+</div>
+<h3>任务 2：短语填空</h3>
+<p class="muted">短语：get up · do the dishes · put on · clean up · pick up · go to bed</p>
+<div class="q"><p>1. I usually ______ at 6:45 a.m.</p><input type="text" placeholder="填写短语"></div>
+<div class="q"><p>2. After dinner, I help my parents ______.</p><input type="text" placeholder="填写短语"></div>
+<div class="q"><p>3. Our school will ______ a play next Friday.</p><input type="text" placeholder="填写短语"></div>
+<div class="q"><p>4. Please ______ your books and keep the classroom tidy.</p><input type="text" placeholder="填写短语"></div>
+<div class="q"><p>5. I usually ______ at 9:30 p.m.</p><input type="text" placeholder="填写短语"></div>
+<h3>任务 3：阅读邮件并回答问题</h3>
+<div class="article"><h3>An Email About My Daily Life</h3>
+<p><b>To:</b> Teen Life Magazine<br><b>Subject:</b> My daily life</p>
+<p>Dear Teen Life Magazine,</p>
+<p>My name is Su Wen, and I am writing to tell you about my daily life.</p>
+<p>I am a Grade 7 student and my school day is very busy. I start the day with a big, healthy breakfast at 7:20 a.m. It makes me feel full of energy all day. Classes start at 8:00 a.m. I always listen carefully in class. During the breaks between classes, I usually talk with my classmates and get myself ready for the next lesson. Tuesday is my favourite school day because I have a drama lesson in the afternoon. It is fun to learn how to put on a play.</p>
+<p>After school, I usually play football with my friends. After dinner, I always help my parents clean up. Then I do my homework and play the piano for half an hour. I usually do some reading before I go to bed at 9:30 p.m.</p>
+<p>Thank you for reading my email.</p><p>Yours sincerely,<br>Su Wen</p></div>
+<div class="q"><p>6. Who is the email written to?</p><label class="option"><input type="radio" name="d5q6">Su Wen’s teacher.</label><label class="option"><input type="radio" name="d5q6">Teen Life Magazine.</label><label class="option"><input type="radio" name="d5q6">Su Wen’s parents.</label></div>
+<div class="q"><p>7. What time does Su Wen have breakfast?</p><label class="option"><input type="radio" name="d5q7">7:20 a.m.</label><label class="option"><input type="radio" name="d5q7">8:00 a.m.</label><label class="option"><input type="radio" name="d5q7">9:30 p.m.</label></div>
+<div class="q"><p>8. Why is Tuesday Su Wen’s favourite school day?</p><textarea placeholder="Answer in English."></textarea></div>
+<div class="q"><p>9. What does Su Wen do after dinner?</p><textarea placeholder="Answer in English."></textarea></div>
+<div class="q"><p>10. What time does Su Wen go to bed?</p><input type="text" placeholder="Write the time."></div>
+<h3>任务 4：写作输出</h3>
+<p class="muted">请给 Teen Life Magazine 写一封 80–100 词的邮件，介绍自己的日常生活。必须包含：早上、上学、课间、放学后、晚上的安排；至少使用 5 个本单元短语和 4 个时间表达。</p>
+<textarea style="min-height:230px" placeholder="To: Teen Life Magazine&#10;Subject: My daily life&#10;&#10;Dear Teen Life Magazine,&#10;&#10;...&#10;&#10;Yours sincerely,&#10;Your name"></textarea>
+<div class="actions"><button class="btn" onclick="markDone(5)">完成 Day 5</button><button class="btn light" onclick="resetDay(5)">清空本日答案</button></div><div class="status" id="status5"></div>
+</div></section>
+<footer>注意：音频通过浏览器英式英语语音合成播放例词。练习页面不显示答案，请完成后交由老师批改。</footer>
+</div>
+<script>
+function showDay(n,btn){document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));document.getElementById('day'+n).classList.add('active');document.querySelectorAll('.daynav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+function speak(word){if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音播放，请使用 Chrome 或 Edge。');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.78;let v=speechSynthesis.getVoices().find(x=>x.lang==='en-GB');if(v)u.voice=v;speechSynthesis.speak(u);}
+const soundSets={
+d1:[['p','pen'],['b','bad'],['t','tea'],['d','did'],['k','cat'],['ɡ','get'],['tʃ','watch'],['dʒ','joy']],
+d2:[['f','fall'],['v','brave'],['θ','thin'],['ð','this'],['s','see'],['z','zoo'],['ʃ','shoe'],['ʒ','usually'],['h','hat'],['m','man'],['n','now'],['ŋ','sing'],['l','leg'],['r','red'],['j','yes'],['w','wet']],
+d3:[['iː','meet'],['i','happy'],['ɪ','sit'],['e','ten'],['æ','fat'],['ɑː','father'],['ɒ','hobby'],['ɔː','four'],['ʊ','put'],['uː','too'],['ʌ','cup'],['ɜː','work'],['ə','about'],['eɪ','say'],['əʊ','go'],['aɪ','my'],['ɔɪ','boy'],['aʊ','how'],['ɪə','near'],['eə','hair'],['ʊə','sure']]
+};
+for(const [id,arr] of Object.entries(soundSets)){document.getElementById(id+'sounds').innerHTML=arr.map(([ipa,w])=>`<div class="sound"><div><b>/${ipa}/</b><small>${w}</small></div><button class="play" onclick="speak('${w}')">▶ 听例词</button></div>`).join('');}
+const quizzes={
+d1:[['pen','/p/','/b/','/t/'],['bad','/p/','/b/','/d/'],['tea','/t/','/d/','/k/'],['did','/t/','/d/','/ɡ/'],['cat','/ɡ/','/k/','/tʃ/'],['get','/k/','/ɡ/','/dʒ/'],['watch','/ʃ/','/tʃ/','/dʒ/'],['joy','/tʃ/','/dʒ/','/ʒ/']],
+d2:[['fall','/v/','/f/','/θ/'],['brave','/f/','/v/','/b/'],['thin','/θ/','/ð/','/s/'],['this','/θ/','/ð/','/z/'],['shoe','/ʃ/','/ʒ/','/s/'],['usually','/ʃ/','/ʒ/','/dʒ/'],['sing','/n/','/ŋ/','/m/'],['yes','/j/','/w/','/r/']],
+d3:[['meet','/ɪ/','/iː/','/e/'],['sit','/iː/','/ɪ/','/æ/'],['ten','/æ/','/e/','/ʌ/'],['fat','/e/','/æ/','/ɒ/'],['put','/uː/','/ʊ/','/ʌ/'],['too','/ʊ/','/uː/','/ɔː/'],['cup','/ɒ/','/ʌ/','/ɑː/'],['work','/ɔː/','/ɜː/','/ə/'],['say','/aɪ/','/eɪ/','/əʊ/'],['go','/əʊ/','/aʊ/','/ɔɪ/'],['boy','/aʊ/','/ɔɪ/','/aɪ/'],['how','/aʊ/','/eɪ/','/əʊ/'],['near','/eə/','/ɪə/','/ʊə/'],['hair','/ɪə/','/eə/','/ʊə/']]
+};
+const ipaSets={
+d1:[['/bæd/','bad','bed','bid'],['/tiː/','tea','see','day'],['/kæt/','cat','cut','cot'],['/dʒɔɪ/','joy','toy','boy']],
+d2:[['/θɪn/','thin','tin','sin'],['/ðɪs/','this','these','those'],['/ʃuː/','shoe','zoo','Sue'],['/sɪŋ/','sin','sing','seen']],
+d3:[['/həˈpiː/','happy','hobby','heavy'],['/kʌp/','cap','cup','cop'],['/wɜːk/','walk','work','week'],['/əˈbaʊt/','about','above','after'],['/meɪ/','my','may','me'],['/naɪ/','near','now','my']]
+};
+for(let d=1;d<=3;d++){
+let q=quizzes['d'+d];document.getElementById('d'+d+'quiz').innerHTML=q.map((x,i)=>`<div class="q"><p>${i+1}. 听单词 <button class="play" onclick="speak('${x[0]}')">▶ 播放 ${x[0]}</button>，选择对应的重点音标。</p>${x.slice(1).map(v=>`<label class="option"><input type="radio" name="d${d}listen${i}">${v}</label>`).join('')}</div>`).join('');
+let a=ipaSets['d'+d];document.getElementById('d'+d+'ipa').innerHTML=a.map((x,i)=>`<div class="q"><p>${i+1}. 选择与音标 ${x[0]} 对应的单词。</p>${x.slice(1).map(v=>`<label class="option"><input type="radio" name="d${d}ipa${i}">${v}</label>`).join('')}</div>`).join('');
+}
+function markDone(n){document.getElementById('status'+n).textContent='已标记为完成。请检查是否有漏题，并将答案交由老师批改。';}
+function resetDay(n){const sec=document.getElementById('day'+n);sec.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);sec.querySelectorAll('input[type=text],textarea').forEach(x=>x.value='');document.getElementById('status'+n).textContent='本日作答已清空。';}
+</script></body></html>
